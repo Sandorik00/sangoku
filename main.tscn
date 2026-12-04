@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://kbsoh2uvk0qx" path="res://menuPanel.tscn" id="9_w48qg"]
 [ext_resource type="PackedScene" uid="uid://csojx02fbly6n" path="res://scenes/ui/refill_menu.tscn" id="10_dg77c"]
 [ext_resource type="PackedScene" uid="uid://c6y3k7n1gjqcn" path="res://scenes/ui/factions_turn_ui.tscn" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://dmowo626r4lvu" path="res://assets/audio/music/world_chill.wav" id="14_w48qg"]
 
 [node name="Main" type="Node2D" unique_id=491633502]
 
@@ -82,3 +83,7 @@ layout_mode = 1
 offset_left = -250.0
 offset_right = 250.0
 offset_bottom = 150.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=964358332]
+stream = ExtResource("14_w48qg")
+autoplay = true
