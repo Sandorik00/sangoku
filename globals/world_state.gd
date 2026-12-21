@@ -7,10 +7,6 @@ var player_faction: FactionsState.FACTIONS = FactionsState.FACTIONS.RAVINE_HUMAN
 var region_icon_ps: PackedScene = preload("uid://si1chjm11vou")
 
 func _ready() -> void:
-	var region_icon_nodes = get_tree().get_nodes_in_group("RegionIcons")
-	for rin: RegionIcon in region_icon_nodes:
-		ALL_REGION_ICONS.set(rin.res.id, rin)
-
 	var regions_paths: Array[String] = Utils.collect_resources("res://regions/resources/region_res/free_mode/regions")
 	for path in regions_paths:
 		var res: Region = ResourceLoader.load(path, "Region")
@@ -35,6 +31,11 @@ func _ready() -> void:
 		if res.faction == player_faction:
 			PLAYER_DATA = res
 			PLAYER_UNITS = res.units
+
+func register_region_icons(nodes: Array[Node]) -> void:
+	ALL_REGION_ICONS.clear()
+	for rin: RegionIcon in nodes:
+		ALL_REGION_ICONS.set(rin.res.id, rin)
 
 # player
 ## { commander_id: [Unit] }

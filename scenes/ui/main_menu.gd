@@ -1,12 +1,12 @@
 extends Control
 
 const DIALOGUE_PANEL_NAME := "DialoguePanel"
+const GAME_SCENE := "res://main.tscn"
 
 @onready var start_btn: Button = $CenterContainer/VBoxContainer/Start
 @onready var settings_btn: Button = $CenterContainer/VBoxContainer/Settings
 @onready var quit_btn: Button = $CenterContainer/VBoxContainer/Quit
 @onready var settings_menu: SettingsMenu = $SettingsMenu
-@onready var music: AudioStreamPlayer = get_node_or_null("../../AudioStreamPlayer")
 
 func _ready() -> void:
 	start_btn.pressed.connect(_on_start_pressed)
@@ -24,9 +24,7 @@ func _on_dialogue_started(_scene_id: String) -> void:
 func _on_start_pressed() -> void:
 	hide()
 	_show_dialogue_panel()
-
-	if music and not music.playing:
-		music.play()
+	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_settings_pressed() -> void:
 	settings_menu.visible = not settings_menu.visible

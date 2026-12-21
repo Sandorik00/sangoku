@@ -3,6 +3,8 @@ class_name SystemMenu
 
 @onready var menu_root: Control = $Root
 @onready var start_btn: Button = $Root/CenterContainer/Panel/MarginContainer/VBoxContainer/Start
+@onready var save_btn: Button = $Root/CenterContainer/Panel/MarginContainer/VBoxContainer/Save
+@onready var load_btn: Button = $Root/CenterContainer/Panel/MarginContainer/VBoxContainer/Load
 @onready var settings_btn: Button = $Root/CenterContainer/Panel/MarginContainer/VBoxContainer/Settings
 @onready var quit_btn: Button = $Root/CenterContainer/Panel/MarginContainer/VBoxContainer/Quit
 @onready var settings_menu: SettingsMenu = $Root/SettingsMenu
@@ -10,6 +12,8 @@ class_name SystemMenu
 
 func _ready() -> void:
 	start_btn.pressed.connect(_on_start_pressed)
+	save_btn.pressed.connect(_on_save_pressed)
+	load_btn.pressed.connect(_on_load_pressed)
 	settings_btn.pressed.connect(_on_settings_pressed)
 	quit_btn.pressed.connect(_on_quit_pressed)
 	settings_menu.visibility_changed.connect(_on_settings_visibility_changed)
@@ -24,6 +28,12 @@ func hide_menu() -> void:
 
 func _on_start_pressed() -> void:
 	hide_menu()
+
+func _on_save_pressed() -> void:
+	pass
+
+func _on_load_pressed() -> void:
+	pass
 
 func _on_settings_pressed() -> void:
 	settings_menu.visible = not settings_menu.visible

@@ -2,8 +2,12 @@ extends Node
 
 signal unit_data_changed(unit: Unit)
 
-@onready var combat_ui: Control = $/root/Main/CanvasLayer/CombatUI
-@onready var army_count_label: PackedScene = preload("res://scenes/ui/army_count.tscn")
+var combat_ui: Control:
+	get:
+		if not is_instance_valid(combat_ui):
+			combat_ui = Utils.get_game_node("CanvasLayer/CombatUI") as Control
+		return combat_ui
+var army_count_label: PackedScene = preload("res://scenes/ui/army_count.tscn")
 
 var panel_unit_data: Unit :
 	set(new_value):

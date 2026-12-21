@@ -2,6 +2,9 @@ extends Node2D
 
 var base_region_pos: Vector2 = Vector2(200, 100)
 
+func _ready() -> void:
+	WorldState.register_region_icons(get_tree().get_nodes_in_group("RegionIcons"))
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:

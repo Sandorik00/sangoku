@@ -2,14 +2,41 @@ extends Node
 
 signal turn_end()
 
-@onready var global_ui: GlobalUI = $/root/Main/CanvasLayer/UI
-
-@onready var combat_ui: Control = $/root/Main/CanvasLayer/CombatUI
-@onready var command_panel: CommandPanel = $/root/Main/CanvasLayer/CommandPanel
-@onready var world: Node2D = $/root/Main/CanvasLayer/World
-@onready var world_camera: Camera2D = $/root/Main/CanvasLayer/WorldCamera
-@onready var sub_viewport: SubViewport = $/root/Main/CanvasLayer/SubViewportContainer/SubViewport
-@onready var preparation_panel: PreparationPanel = $/root/Main/CanvasLayer/PreparationPanel
+var global_ui: GlobalUI:
+	get:
+		if not is_instance_valid(global_ui):
+			global_ui = Utils.get_game_node("CanvasLayer/UI") as GlobalUI
+		return global_ui
+var combat_ui: Control:
+	get:
+		if not is_instance_valid(combat_ui):
+			combat_ui = Utils.get_game_node("CanvasLayer/CombatUI") as Control
+		return combat_ui
+var command_panel: CommandPanel:
+	get:
+		if not is_instance_valid(command_panel):
+			command_panel = Utils.get_game_node("CanvasLayer/CommandPanel") as CommandPanel
+		return command_panel
+var world: Node2D:
+	get:
+		if not is_instance_valid(world):
+			world = Utils.get_game_node("CanvasLayer/World") as Node2D
+		return world
+var world_camera: Camera2D:
+	get:
+		if not is_instance_valid(world_camera):
+			world_camera = Utils.get_game_node("CanvasLayer/WorldCamera") as Camera2D
+		return world_camera
+var sub_viewport: SubViewport:
+	get:
+		if not is_instance_valid(sub_viewport):
+			sub_viewport = Utils.get_game_node("CanvasLayer/SubViewportContainer/SubViewport") as SubViewport
+		return sub_viewport
+var preparation_panel: PreparationPanel:
+	get:
+		if not is_instance_valid(preparation_panel):
+			preparation_panel = Utils.get_game_node("CanvasLayer/PreparationPanel") as PreparationPanel
+		return preparation_panel
 
 var combat_ps: PackedScene = preload("uid://dxyjbs03ln8sa")
 var combat: Combat = null

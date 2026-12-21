@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Strategy"
-run/main_scene="uid://cqogb7v34lu4p"
+run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=240
 config/icon="res://icon.svg"
@@ -31,6 +31,7 @@ Grng="*uid://hvfbllxgvj3m"
 HireLogic="*uid://qshajq6it6r1"
 BattleMaps="*uid://bs52tnwgf5f23"
 Dialogue="*res://globals/dialogue.gd"
+SaveManager="*uid://cp7ns4lch2vg1"
 
 [display]
 

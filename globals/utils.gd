@@ -1,5 +1,10 @@
 extends Node
 
+func get_game_node(path: String) -> Node:
+	var scene := get_tree().current_scene
+	if scene == null: return null
+	return scene.get_node_or_null(path)
+
 func nextEnumMember(enumz: Dictionary, current: int):
 	return wrapi(current + 1, 0, enumz.size() - 1)
 
