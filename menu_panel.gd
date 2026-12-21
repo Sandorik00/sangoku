@@ -2,8 +2,8 @@ extends Panel
 class_name MenuPanel
 
 @export_group("Buttons")
-@export var system_btn: TextureButton
-@export var items_btn: TextureButton
+@export var system_btn: Button
+# @export var items_btn: TextureButton
 @export var army_btn: Button
 @export var troops_btn: Button
 
@@ -14,7 +14,7 @@ class_name MenuPanel
 
 func _ready():
 	system_btn.pressed.connect(_on_system_pressed)
-	items_btn.pressed.connect(_on_items_pressed)
+	# items_btn.pressed.connect(_on_items_pressed)
 	army_btn.pressed.connect(_on_army_pressed)
 	troops_btn.pressed.connect(_on_troops_pressed)
 

@@ -4,7 +4,7 @@ const SCENES_DIR := "res://dialogue/scenes/"
 const SPEAKERS_PATH := "res://dialogue/speakers.json"
 const PANEL_SCENE := preload("res://scenes/ui/dialogue_panel.tscn")
 
-const AUTOSTART_SCENE := "test_intro"
+const AUTOSTART_SCENE := ""
 
 signal started(scene_id: String)
 signal finished(scene_id: String)

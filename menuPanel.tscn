@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://kbsoh2uvk0qx"]
 
 [ext_resource type="Script" uid="uid://d4nhqy5sh2krg" path="res://menu_panel.gd" id="1_5ymp3"]
-[ext_resource type="Texture2D" uid="uid://cemyf8x3n6asr" path="res://SanCheeseSources/SanCheeseUwU.png" id="1_ggtvh"]
-[ext_resource type="Texture2D" uid="uid://dr4yuxtq37a1s" path="res://SanCheeseSources/749020982920085596.png" id="2_5ymp3"]
 
 [sub_resource type="FontVariation" id="FontVariation_efqg6"]
 spacing_top = -20
@@ -17,7 +15,7 @@ action = &"skip_turn"
 [sub_resource type="Shortcut" id="Shortcut_eolhs"]
 events = [SubResource("InputEventAction_fml4j")]
 
-[node name="Panel" type="Panel" unique_id=1993563656 node_paths=PackedStringArray("system_btn", "items_btn", "army_btn", "troops_btn", "end_turn_btn", "money_l")]
+[node name="Panel" type="Panel" unique_id=1993563656 node_paths=PackedStringArray("system_btn", "army_btn", "troops_btn", "end_turn_btn", "money_l")]
 custom_minimum_size = Vector2(0, 72)
 anchors_preset = 12
 anchor_top = 1.0
@@ -27,7 +25,6 @@ grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("1_5ymp3")
 system_btn = NodePath("MarginContainer/HBoxContainer/System")
-items_btn = NodePath("MarginContainer/HBoxContainer/Items")
 army_btn = NodePath("MarginContainer/HBoxContainer/Army")
 troops_btn = NodePath("MarginContainer/HBoxContainer/Troops")
 end_turn_btn = NodePath("MarginContainer/HBoxContainer/End Turn")
@@ -49,21 +46,15 @@ theme_override_constants/margin_bottom = 8
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="System" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=1015997138]
-custom_minimum_size = Vector2(120, 20)
+[node name="System" type="Button" parent="MarginContainer/HBoxContainer" unique_id=2062569192]
+custom_minimum_size = Vector2(134, 0)
 layout_mode = 2
-texture_normal = ExtResource("1_ggtvh")
-texture_hover = ExtResource("2_5ymp3")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Items" type="TextureButton" parent="MarginContainer/HBoxContainer" unique_id=777589472]
-custom_minimum_size = Vector2(120, 20)
-layout_mode = 2
-texture_normal = ExtResource("1_ggtvh")
-texture_hover = ExtResource("2_5ymp3")
-ignore_texture_size = true
-stretch_mode = 0
+theme_override_fonts/font = SubResource("FontVariation_efqg6")
+theme_override_font_sizes/font_size = 50
+text = "Menu"
+flat = true
+clip_text = true
+expand_icon = true
 
 [node name="Army" type="Button" parent="MarginContainer/HBoxContainer" unique_id=336412119]
 custom_minimum_size = Vector2(120, 0)
