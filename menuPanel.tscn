@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://kbsoh2uvk0qx"]
 
 [ext_resource type="Script" uid="uid://d4nhqy5sh2krg" path="res://menu_panel.gd" id="1_5ymp3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/system_menu.tscn" id="2_system"]
 
 [sub_resource type="FontVariation" id="FontVariation_efqg6"]
 spacing_top = -20
@@ -15,7 +16,7 @@ action = &"skip_turn"
 [sub_resource type="Shortcut" id="Shortcut_eolhs"]
 events = [SubResource("InputEventAction_fml4j")]
 
-[node name="Panel" type="Panel" unique_id=1993563656 node_paths=PackedStringArray("system_btn", "army_btn", "troops_btn", "end_turn_btn", "money_l")]
+[node name="Panel" type="Panel" unique_id=1993563656 node_paths=PackedStringArray("system_btn", "army_btn", "troops_btn", "end_turn_btn", "money_l", "system_menu")]
 custom_minimum_size = Vector2(0, 72)
 anchors_preset = 12
 anchor_top = 1.0
@@ -29,6 +30,7 @@ army_btn = NodePath("MarginContainer/HBoxContainer/Army")
 troops_btn = NodePath("MarginContainer/HBoxContainer/Troops")
 end_turn_btn = NodePath("MarginContainer/HBoxContainer/End Turn")
 money_l = NodePath("MarginContainer/HBoxContainer/HBoxContainer/MoneyN")
+system_menu = NodePath("SystemMenu")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=643354692]
 layout_mode = 1
@@ -100,3 +102,5 @@ theme_override_font_sizes/font_size = 50
 shortcut = SubResource("Shortcut_eolhs")
 shortcut_in_tooltip = false
 text = "End Turn"
+
+[node name="SystemMenu" parent="." instance=ExtResource("2_system")]

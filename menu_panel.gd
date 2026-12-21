@@ -12,6 +12,9 @@ class_name MenuPanel
 @export_group("Info")
 @export var money_l: Label
 
+@export_group("Menus")
+@export var system_menu: SystemMenu
+
 func _ready():
 	system_btn.pressed.connect(_on_system_pressed)
 	# items_btn.pressed.connect(_on_items_pressed)
@@ -27,7 +30,7 @@ func refresh_ui():
 	money_l.text = str(WorldState.PLAYER_DATA.money)
 
 func _on_system_pressed():
-	pass
+	system_menu.show_menu()
 
 func _on_items_pressed():
 	pass
