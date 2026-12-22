@@ -10,13 +10,23 @@ const GATE_Y_MAX: int = 10
 ## { region_id: Array[Vector2i] }
 var _walls_by_region: Dictionary[int, Array] = {}
 
-func _ready() -> void:
-	# WorldState normally fills ALL_REGIONS before this autoload is ready,
-	# the deferred call is just a safety net for autoload order changes.
-	if WorldState.ALL_REGIONS.is_empty():
-		call_deferred("generate_all")
-	else:
-		generate_all()
+func new_game() -> void:
+	generate_all()
+
+func save_state(save: SaveGame) -> void:
+	var walls_by_region: Dictionary = {}
+	for region_id in _walls_by_region:
+		var walls: Array = []
+		walls.assign(_walls_by_region[region_id])
+		walls_by_region[region_id] = walls
+	save.battle_walls = walls_by_region
+
+func load_state(save: SaveGame) -> void:
+	_walls_by_region.clear()
+	for region_id in save.battle_walls:
+		var walls: Array = []
+		walls.assign(save.battle_walls[region_id])
+		_walls_by_region[int(region_id)] = walls
 
 func generate_all() -> void:
 	_walls_by_region.clear()

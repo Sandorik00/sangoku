@@ -3,13 +3,43 @@ extends Node
 var all_units_data: Array[Unit] = []
 var units_for_hire: Dictionary[FactionsState.FACTIONS, Dictionary] = {}
 
-func _ready() -> void:
-	var paths: Array[String] = Utils.collect_resources_recursive("res://units/factions")
-	for path in paths:
-		var res: Unit = ResourceLoader.load(path, "Unit")
-		res.recalc_final_stats()
+var _unit_template_paths: Array[String] = []
 
-		all_units_data.push_back(res)
+func _ready() -> void:
+	_unit_template_paths = Utils.collect_resources_recursive("res://units/factions")
+
+func new_game() -> void:
+	all_units_data.clear()
+	units_for_hire.clear()
+
+	for path in _unit_template_paths:
+		var template: Unit = ResourceLoader.load(path, "Unit") as Unit
+		var unit := _copy_unit_template(template)
+		all_units_data.push_back(unit)
+
+func save_state(save: SaveGame) -> void:
+	save.units_for_hire = {}
+	for faction in units_for_hire:
+		var slots: Dictionary = {}
+		var source: Dictionary = units_for_hire[faction]
+		for index in source:
+			slots[index] = source[index]
+		save.units_for_hire[faction] = slots
+
+	save.hire_pool_left.clear()
+	save.hire_pool_left.assign(all_units_data)
+
+func load_state(save: SaveGame) -> void:
+	units_for_hire.clear()
+	for faction in save.units_for_hire:
+		var source: Dictionary = save.units_for_hire[faction]
+		var slots: Dictionary = {}
+		for index in source:
+			slots[index] = source[index]
+		units_for_hire[faction] = slots
+
+	all_units_data.clear()
+	all_units_data.assign(save.hire_pool_left)
 
 func get_units_for_faction(faction: FactionsState.FACTIONS) -> Dictionary:
 	var has_faction: bool = false
@@ -48,3 +78,19 @@ func hire_unit(faction: FactionsState.FACTIONS, index: int) -> bool:
 
 		return true
 	else: return false
+
+func _copy_unit_template(template: Unit) -> Unit:
+	var unit := Unit.new()
+	for prop in template.get_property_list():
+		if not (prop.usage & PROPERTY_USAGE_STORAGE): continue
+		if prop.name == "script": continue
+
+		var value: Variant = template.get(prop.name)
+		if value is Array:
+			value = value.duplicate()
+		elif value is Dictionary:
+			value = value.duplicate(true)
+		unit.set(prop.name, value)
+
+	unit.recalc_final_stats()
+	return unit

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cgjjh81tjptsq"]
+
+[node name="Button" type="Button" unique_id=438068464]
+offset_right = 84.0
+offset_bottom = 60.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Slot 0"

@@ -44,18 +44,51 @@ var combat: Combat = null
 var month: int = 0
 var week: int = 1
 
-var _index = 0
-var _campaign_factions: Array[FactionsState.FACTIONS] = [
+var _index: int = 0
+const DEFAULT_CAMPAIGN_FACTIONS: Array = [
 	FactionsState.FACTIONS.RAVINE_HUMANS,
 	FactionsState.FACTIONS.FOREST_DWARFS,
 	FactionsState.FACTIONS.CASTLE_HUMANS,
 	FactionsState.FACTIONS.DESERT_EMPIRE,
 	FactionsState.FACTIONS.NORD_ELVES,
 ]
+var _campaign_factions: Array[FactionsState.FACTIONS] = []
 
-var _current_faction: FactionsState.FACTIONS = WorldState.player_faction
+var _current_faction: FactionsState.FACTIONS = FactionsState.FACTIONS.RAVINE_HUMANS
 
 var cerebrum: WorldBTSelector
+
+func new_game() -> void:
+	month = 0
+	week = 1
+	_index = 0
+	_campaign_factions.clear()
+	_campaign_factions.assign(DEFAULT_CAMPAIGN_FACTIONS)
+	_current_faction = WorldState.player_faction
+	attacked_region = null
+	attacking_faction = FactionsState.FACTIONS.COAST_DWARFS
+	defending_faction = FactionsState.FACTIONS.COAST_DWARFS
+
+func save_state(save: SaveGame) -> void:
+	save.campaign_factions.clear()
+	for faction in _campaign_factions:
+		save.campaign_factions.push_back(faction)
+	save.month = month
+	save.week = week
+	save.turn_index = _index
+	save.current_faction = _current_faction
+
+func load_state(save: SaveGame) -> void:
+	_campaign_factions.clear()
+	for faction in save.campaign_factions:
+		_campaign_factions.push_back(faction as FactionsState.FACTIONS)
+	month = save.month
+	week = save.week
+	_index = save.turn_index
+	_current_faction = save.current_faction
+	attacked_region = null
+	attacking_faction = FactionsState.FACTIONS.COAST_DWARFS
+	defending_faction = FactionsState.FACTIONS.COAST_DWARFS
 
 var attacked_region: Region = null
 var attacking_faction: FactionsState.FACTIONS = FactionsState.FACTIONS.COAST_DWARFS

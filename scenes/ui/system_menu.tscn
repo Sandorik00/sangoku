@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://vddanjr4epv7"]
 
 [ext_resource type="Script" uid="uid://bhgckn66cg5tj" path="res://scenes/ui/system_menu.gd" id="1_system"]
-[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
+[ext_resource type="PackedScene" uid="uid://g1q8duxfkjbc" path="res://scenes/ui/save_slots_menu.tscn" id="2_jyp82"]
+[ext_resource type="PackedScene" uid="uid://jyfnu0488lwc" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.043, 0.078, 0.071, 0.95)
@@ -78,6 +79,7 @@ corner_radius_bottom_left = 6
 [node name="SystemMenu" type="CanvasLayer" unique_id=1504237221]
 layer = 120
 script = ExtResource("1_system")
+save_menu_ps = ExtResource("2_jyp82")
 
 [node name="Root" type="Control" parent="." unique_id=109040485]
 visible = false

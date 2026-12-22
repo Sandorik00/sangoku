@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://jyfnu0488lwc"]
 
-[ext_resource type="Script" path="res://scenes/ui/settings_menu.gd" id="1_settings"]
+[ext_resource type="Script" uid="uid://b00ypjuqw4jli" path="res://scenes/ui/settings_menu.gd" id="1_settings"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 content_margin_left = 8.0
@@ -18,7 +18,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="SettingsMenu" type="PanelContainer" node_paths=PackedStringArray("volume_slider", "volume_value_l", "close_btn")]
+[node name="SettingsMenu" type="PanelContainer" unique_id=1713709322 node_paths=PackedStringArray("volume_slider", "volume_value_l", "close_btn")]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -37,33 +37,32 @@ volume_slider = NodePath("MarginContainer/VBoxContainer/VolumeRow/VolumeSlider")
 volume_value_l = NodePath("MarginContainer/VBoxContainer/VolumeRow/VolumeValue")
 close_btn = NodePath("MarginContainer/VBoxContainer/Footer/Close")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=77639208]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1955844208]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=813536240]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "Settings"
 
-[node name="VolumeRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="VolumeRow" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=624581704]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="VolumeLabel" type="Label" parent="MarginContainer/VBoxContainer/VolumeRow"]
+[node name="VolumeLabel" type="Label" parent="MarginContainer/VBoxContainer/VolumeRow" unique_id=122127735]
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_font_sizes/font_size = 24
 text = "Master Volume"
 
-[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/VolumeRow"]
+[node name="VolumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/VolumeRow" unique_id=596145295]
 custom_minimum_size = Vector2(140, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -72,19 +71,18 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="VolumeValue" type="Label" parent="MarginContainer/VBoxContainer/VolumeRow"]
+[node name="VolumeValue" type="Label" parent="MarginContainer/VBoxContainer/VolumeRow" unique_id=147822285]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme_override_font_sizes/font_size = 24
 text = "100%"
 horizontal_alignment = 2
 
-[node name="Footer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="Footer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1217017334]
 layout_mode = 2
 alignment = 2
 
-[node name="Close" type="Button" parent="MarginContainer/VBoxContainer/Footer"]
+[node name="Close" type="Button" parent="MarginContainer/VBoxContainer/Footer" unique_id=2082047797]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Close"

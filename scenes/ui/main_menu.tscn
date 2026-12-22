@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://dhyupfa04e0om"]
 
-[ext_resource type="Script" path="res://scenes/ui/main_menu.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/back3.png" id="2_bg"]
-[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="3_settings"]
+[ext_resource type="Script" uid="uid://bgatf4r42vaqj" path="res://scenes/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cp3xi4poodgkx" path="res://assets/ui/back3.png" id="2_bg"]
+[ext_resource type="PackedScene" uid="uid://jyfnu0488lwc" path="res://scenes/ui/settings_menu.tscn" id="3_settings"]
+[ext_resource type="PackedScene" uid="uid://g1q8duxfkjbc" path="res://scenes/ui/save_slots_menu.tscn" id="4_m1kxf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
 content_margin_left = 28.0
@@ -20,12 +21,12 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
 content_margin_left = 28.0
 content_margin_top = 12.0
 content_margin_right = 28.0
 content_margin_bottom = 12.0
-bg_color = Color(0.09, 0.16, 0.14, 0.95)
+bg_color = Color(0.02, 0.04, 0.035, 0.95)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -36,12 +37,12 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
 content_margin_left = 28.0
 content_margin_top = 12.0
 content_margin_right = 28.0
 content_margin_bottom = 12.0
-bg_color = Color(0.02, 0.04, 0.035, 0.95)
+bg_color = Color(0.09, 0.16, 0.14, 0.95)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -64,17 +65,17 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=245536377]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-process_mode = 3
 script = ExtResource("1_script")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=655325965]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,7 +87,7 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=719135782]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,7 +97,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1098285379]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,69 +105,78 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=662772823]
 layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="Title" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1958633296]
 layout_mode = 2
 theme_override_font_sizes/font_size = 96
 text = "STRATEGY"
 horizontal_alignment = 1
 
-[node name="Start" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Start" type="Button" parent="CenterContainer/VBoxContainer" unique_id=38393482]
 custom_minimum_size = Vector2(460, 76)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.87, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.87, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 42
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Start Game"
 
-[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Load" type="Button" parent="CenterContainer/VBoxContainer" unique_id=703932258]
 custom_minimum_size = Vector2(460, 76)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.87, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.87, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 42
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+text = "Load"
+
+[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=149066364]
+custom_minimum_size = Vector2(460, 76)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.87, 1)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.87, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Settings"
 
-[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1113846514]
 custom_minimum_size = Vector2(460, 76)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.9, 0.87, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.87, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 42
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Quit"
 
-[node name="SettingsMenu" parent="." instance=ExtResource("3_settings")]
+[node name="SettingsMenu" parent="." unique_id=1967950670 instance=ExtResource("3_settings")]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -116.0
-offset_right = 210.0
-offset_bottom = 116.0
-grow_horizontal = 2
-grow_vertical = 2
+
+[node name="SaveSlotsMenu" parent="." unique_id=1713709322 instance=ExtResource("4_m1kxf")]
+visible = false
+layout_mode = 1
+offset_top = -123.5
+offset_bottom = 123.5

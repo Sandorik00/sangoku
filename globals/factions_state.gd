@@ -56,6 +56,15 @@ var FACTIONS_TEXT: Dictionary[FACTIONS, String] = {
 
 var _relations: Dictionary = {}
 
+func new_game() -> void:
+	_relations.clear()
+
+func save_state(save: SaveGame) -> void:
+	save.relations = _relations.duplicate(true)
+
+func load_state(save: SaveGame) -> void:
+	_relations = save.relations.duplicate(true)
+
 func _get_key(f1: FACTIONS, f2: FACTIONS) -> String:
 	var keys = [f1, f2]
 	keys.sort()
