@@ -13,6 +13,7 @@ func start_new_game(player_faction: FactionsState.FACTIONS = WorldState.DEFAULT_
 	WorldTurnLogic.new_game()
 	Grng.new_game()
 	BattleMaps.new_game()
+	DialogueTriggers.new_game()
 
 func save_game(slot: int = 0) -> bool:
 	var save := _create_save()
@@ -50,6 +51,7 @@ func _create_save() -> SaveGame:
 	WorldTurnLogic.save_state(save)
 	Grng.save_state(save)
 	BattleMaps.save_state(save)
+	DialogueTriggers.save_state(save)
 	return save
 
 func _apply_save(save: SaveGame) -> void:
@@ -59,6 +61,7 @@ func _apply_save(save: SaveGame) -> void:
 	WorldTurnLogic.load_state(save)
 	Grng.load_state(save)
 	BattleMaps.load_state(save)
+	DialogueTriggers.load_state(save)
 
 func _read_slot(slot: int) -> SaveGame:
 	var path := _slot_path(slot)

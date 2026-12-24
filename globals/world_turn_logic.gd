@@ -156,6 +156,9 @@ func initiate_combat(attacker: FactionsState.FACTIONS, defender: FactionsState.F
 	defending_faction = defender
 	attacked_region = region
 
+	if attacker == WorldState.player_faction and region != null:
+		DialogueTriggers.on_player_attack_started(defender)
+
 	var attacker_data: FactionData = WorldState.FACTIONS_TO_DATA.get(attacker)
 	var defender_data: FactionData = WorldState.FACTIONS_TO_DATA.get(defender)
 
@@ -240,7 +243,10 @@ func _after_combat(attacker_is_winner: bool):
 	defender_data.recalculate_army_power()
 
 	if attacked_region != null && attacker_is_winner:
+		var captured_faction: FactionsState.FACTIONS = attacked_region.faction
 		_assume_region_control(attacked_region, attacking_faction)
+		if attacking_faction == WorldState.player_faction and captured_faction != attacking_faction:
+			DialogueTriggers.on_player_captured_region(captured_faction)
 
 # win chance 0.0 to 1.0
 func get_win_chance(attacker_power: int, defender_power: int) -> float:

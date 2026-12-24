@@ -15,6 +15,9 @@ const CURRENT_VERSION: int = 1
 @export_group("FactionsState")
 @export var relations: Dictionary = {}
 
+@export_group("DialogueTriggers")
+@export var dialogue_flags: Dictionary = {}
+
 @export_group("HireLogic")
 @export var units_for_hire: Dictionary = {}
 @export var hire_pool_left: Array[Unit] = []

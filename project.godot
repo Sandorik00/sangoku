@@ -32,6 +32,7 @@ HireLogic="*uid://qshajq6it6r1"
 BattleMaps="*uid://bs52tnwgf5f23"
 Dialogue="*res://globals/dialogue.gd"
 SaveManager="*uid://cp7ns4lch2vg1"
+DialogueTriggers="*res://globals/dialogue_triggers.gd"
 
 [display]
 
